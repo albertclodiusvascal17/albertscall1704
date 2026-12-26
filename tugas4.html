@@ -2,9 +2,12 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
 <title>Tugas 4 — Sistem Keuangan POKLAHSAR | Albert Clodius Vascal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -22,25 +25,25 @@ body{
   padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
 }
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
+button{font-family:inherit;cursor:pointer;min-height:2.25rem}
 .mono{font-family:'JetBrains Mono',monospace;font-weight:700}
 
 /* Top Navbar */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--garis)}
 .topbar-in{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;min-height:40px}
 .brand-logo{width:40px;height:40px;border-radius:11px;flex-shrink:0;background:linear-gradient(135deg,var(--biru-gelap),var(--biru-cerah));color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
 .brand-title{font-weight:800;font-size:14.5px;color:var(--navy);white-space:nowrap}
 .brand-sub{font-size:11.5px;color:var(--redam);white-space:nowrap}
-.nav-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.nav-link{padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700;color:var(--redam);transition:.2s}
+.nav-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav-link{padding:9px 13px;border-radius:999px;font-size:13px;font-weight:700;color:var(--redam);transition:.2s;display:inline-flex;align-items:center;min-height:38px}
 .nav-link:hover{background:var(--es-2);color:var(--biru)}
 .nav-link[aria-current="page"]{background:linear-gradient(135deg,var(--biru),var(--biru-cerah));color:#fff}
 
-.burger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--garis);background:#fff;font-size:18px;place-items:center}
+.burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--garis);background:#fff;font-size:18px;place-items:center;flex-shrink:0}
 .mobile-drawer{display:none;background:#fff;border-top:1px solid var(--garis);padding:12px 20px}
 .mobile-drawer.open{display:block}
-.mobile-drawer a{display:block;padding:9px 12px;border-radius:8px;font-size:13.5px;font-weight:600;margin-bottom:4px}
+.mobile-drawer a{display:flex;align-items:center;min-height:42px;padding:9px 12px;border-radius:8px;font-size:13.5px;font-weight:600;margin-bottom:4px}
 .mobile-drawer a[aria-current="page"]{background:var(--biru);color:#fff}
 
 /* Layout & Hero */
@@ -54,19 +57,37 @@ button{font-family:inherit;cursor:pointer}
 .hero-id{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px}
 .hero-id small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#93c5fd;font-weight:700}
 .hero-id h2{font-size:17.5px;font-weight:800;margin:4px 0 12px}
-.hero-id-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid rgba(255,255,255,.15);color:#dbeafe}
+.hero-id-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:6px 0;border-top:1px solid rgba(255,255,255,.15);color:#dbeafe}
+.hero-id-row span:last-child{text-align:right}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:700;border:1.5px solid transparent;transition:.2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;min-height:42px;border-radius:10px;font-size:13.5px;font-weight:700;border:1.5px solid transparent;transition:.2s;text-align:center}
 .btn-cyan{background:var(--cyan);color:#06213e}
 .btn-glass{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.28)}
 .btn-primary{background:linear-gradient(135deg,var(--biru),var(--biru-cerah));color:#fff}
 .btn-sky{background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff}
 .btn-outline{background:#fff;color:var(--biru-gelap);border-color:var(--garis)}
 .btn-outline:hover{background:var(--es-2)}
+.btn-kecil{padding:7px 12px;min-height:36px;font-size:12px}
 
 .sec-head{margin:28px 0 14px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px}
 .sec-head h2{font-size:19px;font-weight:800;color:var(--navy)}
-.sec-head p{font-size:13px;color:var(--redam)}
+.sec-head p{font-size:13px;color:var(--redam);max-width:72ch}
+
+/* Kartu modul di Beranda */
+.modul-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.modul-card{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);padding:20px;box-shadow:var(--bayangan);display:flex;flex-direction:column;gap:8px}
+.modul-card .nomor{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--biru-gelap),var(--biru-cerah));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.modul-card.pieces .nomor{background:linear-gradient(135deg,#0284c7,#0ea5e9);font-size:12px;letter-spacing:.02em;width:auto;padding:0 12px;justify-self:start}
+.modul-card h3{font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.35}
+.modul-card p{font-size:13px;color:var(--redam);flex:1}
+.modul-card .tautan{font-size:13px;font-weight:800;color:var(--biru);display:inline-flex;align-items:center;min-height:36px}
+
+/* Alur sistem */
+.alur{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:16px}
+.alur-langkah{flex:1 1 180px;background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 16px}
+.alur-langkah b{display:block;font-size:13.5px;color:var(--navy)}
+.alur-langkah span{font-size:12.5px;color:var(--redam)}
+.alur-panah{align-self:center;color:var(--biru-cerah);font-weight:800;font-size:18px}
 
 .mod-tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--sukses-bg);color:var(--sukses-teks);border:1px solid #a7f3d0;display:inline-block}
 
@@ -75,52 +96,65 @@ button{font-family:inherit;cursor:pointer}
 .mod-banner p{color:var(--redam);font-size:14px;margin-bottom:16px;max-width:74ch}
 .aksi{display:flex;flex-wrap:wrap;gap:10px}
 
-.view-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;background:#fff;border:1px solid var(--garis);padding:6px;border-radius:12px;margin-bottom:20px}
-.vtab{padding:8px 14px;border-radius:9px;border:0;background:transparent;font-size:13px;font-weight:700;color:var(--redam)}
+.view-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;background:#fff;border:1px solid var(--garis);padding:6px;border-radius:12px;margin-bottom:20px;max-width:100%}
+.vtab{padding:9px 14px;min-height:38px;border-radius:9px;border:0;background:transparent;font-size:13px;font-weight:700;color:var(--redam)}
 .vtab.active{background:var(--biru);color:#fff}
 
 .panel{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);overflow:hidden;box-shadow:var(--bayangan);margin-bottom:20px}
 .panel.hidden{display:none}
 .panel-head{padding:14px 18px;background:linear-gradient(90deg,#f8fbff,#eef5ff);border-bottom:1px solid var(--garis);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .panel-head h3{font-size:15px;font-weight:800;color:var(--navy)}
+.panel-head .sub{font-size:12.5px;color:var(--redam);margin-top:2px;max-width:70ch}
+.panel-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .panel-badge{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#dbeafe;color:var(--biru-gelap)}
 .panel-badge.wait{background:var(--kuning-bg);color:var(--kuning-teks)}
 .panel-badge.live{background:var(--sukses-bg);color:var(--sukses-teks)}
 
-.frame-box{width:100%;background:#fff}
+.frame-box{width:100%;background:#fff;height:var(--h,560px)}
 .frame-box iframe{display:block;width:100%;height:100%;border:0}
+.frame-note{padding:12px 18px;background:var(--kuning-bg);border-bottom:1px solid #fde68a;color:var(--kuning-teks);font-size:13px;font-weight:600}
 .frame-fallback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:var(--kuning-bg);border-top:1px solid #fde68a;color:var(--kuning-teks);font-size:13px;font-weight:600}
 .frame-fallback .btn{flex-shrink:0}
 
-.placeholder-box{
-  min-height:260px;
-  padding:36px 24px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  gap:10px;
-  background:repeating-linear-gradient(-45deg,#fafcff,#fafcff 12px,#f3f8ff 12px,#f3f8ff 24px);
-}
-.placeholder-icon{
-  width:52px;height:52px;border-radius:14px;
-  background:var(--es-2);color:var(--biru);
-  display:grid;place-items:center;font-size:22px;
-  border:1px solid #c7ddff;
-}
-.placeholder-box h4{font-size:16px;font-weight:800;color:var(--navy)}
-.placeholder-box p{font-size:13.5px;color:var(--redam);max-width:520px}
-.placeholder-box code{
-  background:#e6f0ff;color:var(--biru-gelap);
-  padding:5px 12px;border-radius:8px;font-size:12px;
-  font-family:'JetBrains Mono',monospace;border:1px solid #c7ddff;
-}
+/* PIECES */
+.pieces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dim-card{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);padding:20px;box-shadow:var(--bayangan)}
+.dim-huruf{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--biru-gelap),var(--biru-cerah));color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:12px}
+.dim-card h3{font-size:15.5px;font-weight:800;color:var(--navy)}
+.dim-card .arti{font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:8px}
+.dim-card p{font-size:13px;color:var(--redam)}
+.dim-card ul{margin:10px 0 0 18px;font-size:12.5px;color:var(--teks)}
+.dim-card li{margin-bottom:3px}
+
+.baca-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.kotak{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);padding:20px;box-shadow:var(--bayangan)}
+.kotak h3{font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.kotak p{font-size:13.5px;color:var(--redam)}
+.kotak ol,.kotak ul{margin:10px 0 0 20px;font-size:13.5px}
+.kotak li{margin-bottom:6px}
+.rumus{margin-top:14px;background:var(--es-2);border:1px solid #c7ddff;border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--biru-gelap)}
+.rumus .mono{display:block;font-size:14px;margin-top:4px;color:var(--navy)}
+
+.tabel-wrap{overflow-x:auto}
+table.skala{width:100%;border-collapse:collapse;font-size:13px;min-width:340px}
+table.skala th,table.skala td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--garis);vertical-align:top}
+table.skala th{color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+table.skala tr:last-child td{border-bottom:0}
+.pita{display:inline-block;width:100%;max-width:110px;height:8px;border-radius:999px;background:var(--es-2);overflow:hidden;vertical-align:middle}
+.pita i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--biru))}
 
 .footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--garis);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--redam)}
 
-@media(max-width:960px){.hero-grid{grid-template-columns:1fr}}
-@media(max-width:760px){.nav-pills{display:none}.burger{display:grid}.aksi .btn{width:100%}}
+@media(max-width:1080px){.modul-grid{grid-template-columns:repeat(2,1fr)}.pieces-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.baca-grid{grid-template-columns:1fr}}
+@media(max-width:820px){.nav-pills{display:none}.burger{display:grid}}
+@media(max-width:760px){
+  .aksi .btn{width:100%}
+  .hero-actions .btn{flex:1 1 100%}
+  .frame-box{height:min(var(--h,560px),78vh)}
+  .brand-sub{white-space:normal}
+}
+@media(max-width:560px){.modul-grid,.pieces-grid{grid-template-columns:1fr}.alur-panah{display:none}}
 </style>
 </head>
 <body>
@@ -134,8 +168,8 @@ button{font-family:inherit;cursor:pointer}
         <div class="brand-sub">2410715310010 • Albert Clodius Vascal</div>
       </div>
     </a>
-    <nav class="nav-pills" id="navPills"></nav>
-    <button type="button" class="burger" id="burgerBtn">&#9776;</button>
+    <nav class="nav-pills" id="navPills" aria-label="Navigasi utama"></nav>
+    <button type="button" class="burger" id="burgerBtn" aria-label="Buka menu">&#9776;</button>
   </div>
   <div class="mobile-drawer" id="mobileDrawer"></div>
 </header>
@@ -149,57 +183,36 @@ const CONFIG = {
   regulasi: "PERKA BRSDM Nomor 4/PER-BRSDM/2019",
   links: {
     kas: {
-      // ==========================================================
-      // LINK KAS KELOMPOK:
-      // ==========================================================
       formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSd3RWte11Gh4f7P7PCGKlyBDB_4xlAoMJOO2qU4o86CFYW-Xw/viewform?usp=header",
       formEmbed: "https://docs.google.com/forms/d/e/1FAIpQLSd3RWte11Gh4f7P7PCGKlyBDB_4xlAoMJOO2qU4o86CFYW-Xw/viewform?embedded=true",
       sheetUrl: "https://docs.google.com/spreadsheets/d/1FiDnIUrv1nLdchPRdp64YTC_YcvqU6-7QGyM5b38xlA/edit?gid=1932691446#gid=1932691446",
       sheetEmbed: "https://docs.google.com/spreadsheets/d/1FiDnIUrv1nLdchPRdp64YTC_YcvqU6-7QGyM5b38xlA/preview?gid=1932691446",
-      lookerUrl: "https://datastudio.google.com/reporting/59ae85db-8ca0-49ee-a762-25dcef7f0456/page/oxXFG", // Halaman 1 = Kas
+      lookerUrl: "https://datastudio.google.com/reporting/59ae85db-8ca0-49ee-a762-25dcef7f0456/page/oxXFG",
       lookerEmbed: "https://datastudio.google.com/embed/reporting/59ae85db-8ca0-49ee-a762-25dcef7f0456/page/oxXFG",
-
-      // ==========================================================
-      // LINK TINGKAT KEPUASAN KELOMPOK (KAS):
-      // ==========================================================
       formKepUrl: "https://docs.google.com/forms/d/e/1FAIpQLScv3ApLkWcsUBXHGrfZhKplgrO7g2P6B2ZTOhwEcK1Q56dYjA/viewform?usp=publish-editor",
       formKepEmbed: "https://docs.google.com/forms/d/e/1FAIpQLScv3ApLkWcsUBXHGrfZhKplgrO7g2P6B2ZTOhwEcK1Q56dYjA/viewform?embedded=true",
       sheetKepUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRI8VzwCcsZ7PH0t1H-J7vl1lYKAZ2K2mAIugLs5R8NhHahdyDBVZbwJrOAO9TjxL1GOz6X7VCceHo2/pubhtml",
       sheetKepEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRI8VzwCcsZ7PH0t1H-J7vl1lYKAZ2K2mAIugLs5R8NhHahdyDBVZbwJrOAO9TjxL1GOz6X7VCceHo2/pubhtml?widget=true&headers=false"
     },
     iuran: {
-      // ==========================================================
-      // LINK IURAN & TABUNGAN KELOMPOK:
-      // ==========================================================
       formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSf85e8htb0GgUl7kHcMKFacG8UAU5KQKaNZPmE4u1VMlGTsKQ/viewform?usp=header",
       formEmbed: "https://docs.google.com/forms/d/e/1FAIpQLSf85e8htb0GgUl7kHcMKFacG8UAU5KQKaNZPmE4u1VMlGTsKQ/viewform?embedded=true",
       sheetUrl: "https://docs.google.com/spreadsheets/d/1kXoF71swQvTwsOfFobSr1kC1RmtClhF0Mv6Rdh93rNw/edit?gid=543057852#gid=543057852",
       sheetEmbed: "https://docs.google.com/spreadsheets/d/1kXoF71swQvTwsOfFobSr1kC1RmtClhF0Mv6Rdh93rNw/preview?gid=543057852",
-      lookerUrl: "https://datastudio.google.com/reporting/59ae85db-8ca0-49ee-a762-25dcef7f0456/page/p_h1uza4179d", // Halaman 2 = Iuran
+      lookerUrl: "https://datastudio.google.com/reporting/59ae85db-8ca0-49ee-a762-25dcef7f0456/page/p_h1uza4179d",
       lookerEmbed: "https://datastudio.google.com/embed/reporting/59ae85db-8ca0-49ee-a762-25dcef7f0456/page/p_h1uza4179d",
-
-      // ==========================================================
-      // LINK TINGKAT KEPUASAN KELOMPOK (IURAN):
-      // ==========================================================
       formKepUrl: "https://docs.google.com/forms/d/e/1FAIpQLScbrAsLzwIsf4_PPJY9n00V6gcoPVTQr7b7XBk_TpdXbZdgsg/viewform?usp=publish-editor",
       formKepEmbed: "https://docs.google.com/forms/d/e/1FAIpQLScbrAsLzwIsf4_PPJY9n00V6gcoPVTQr7b7XBk_TpdXbZdgsg/viewform?embedded=true",
       sheetKepUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRHsCkxZ1UszslNJ8swuhk9K-TFAmX55B_PbrPb7k1auNOGK5gGRlaQ7xgqRqRqPpEMXoQnWzXPTmqL/pubhtml",
       sheetKepEmbed: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRHsCkxZ1UszslNJ8swuhk9K-TFAmX55B_PbrPb7k1auNOGK5gGRlaQ7xgqRqRqPpEMXoQnWzXPTmqL/pubhtml?widget=true&headers=false"
     },
     pinjam: {
-      // ==========================================================
-      // LINK SIMPAN PINJAM ANGGOTA:
-      // ==========================================================
       formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScTuhZ799C1DUepnXfnv3tpc71XIxcnzIKByok2gVy0cwDCWg/viewform?usp=publish-editor",
       formEmbed: "https://docs.google.com/forms/d/e/1FAIpQLScTuhZ799C1DUepnXfnv3tpc71XIxcnzIKByok2gVy0cwDCWg/viewform?embedded=true",
       sheetUrl: "https://docs.google.com/spreadsheets/d/1mpdGggVnHo7RgCx1M52UMknwExsJqiH-gHmMGEVf2r8/edit?gid=1912703594#gid=1912703594",
       sheetEmbed: "https://docs.google.com/spreadsheets/d/1mpdGggVnHo7RgCx1M52UMknwExsJqiH-gHmMGEVf2r8/preview?gid=1912703594",
-      lookerUrl: "https://datastudio.google.com/reporting/59ae85db-8ca0-49ee-a762-25dcef7f0456/page/p_a5zc8t279d", // Halaman 3 = Simpan Pinjam
+      lookerUrl: "https://datastudio.google.com/reporting/59ae85db-8ca0-49ee-a762-25dcef7f0456/page/p_a5zc8t279d",
       lookerEmbed: "https://datastudio.google.com/embed/reporting/59ae85db-8ca0-49ee-a762-25dcef7f0456/page/p_a5zc8t279d",
-
-      // ==========================================================
-      // LINK TINGKAT KEPUASAN SIMPAN PINJAM ANGGOTA:
-      // ==========================================================
       formKepUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeOCXcW0yavkw3KkzYRCXHDv5RdWoH7o4TwSbQudW8Xibb1lQ/viewform?usp=sharing&ouid=107535441330577523591",
       formKepEmbed: "https://docs.google.com/forms/d/e/1FAIpQLSeOCXcW0yavkw3KkzYRCXHDv5RdWoH7o4TwSbQudW8Xibb1lQ/viewform?embedded=true",
       sheetKepUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTPHoN5tMER3ChletRgQHVts4nzpzAQglqV0Ix5b-SM6FhR9tgy_r-kQVro2W5m27Jim2T8QLB_las5/pubhtml",
@@ -207,12 +220,34 @@ const CONFIG = {
     }
   },
   halaman: [
-    { id: "beranda", nav: "Beranda", judul: "Dashboard Keuangan POKLAHSAR", desc: "Portal Sistem Informasi Administrasi Keuangan POKLAHSAR terintegrasi: Kas Kelompok, Iuran Kelompok, dan Simpan Pinjam Kelompok." },
-    { id: "kas-kelompok", nav: "Kas Kelompok", judul: "1. Kas Kelompok", desc: "Pengelolaan kas kelompok melalui Google Form, sajian langsung Google Spreadsheet, visualisasi data Looker Studio, serta formulir & data tingkat kepuasan kelompok." },
-    { id: "iuran-kelompok", nav: "Iuran Kelompok", judul: "2. Iuran & Tabungan Kelompok", desc: "Pengelolaan iuran dan tabungan kelompok melalui Google Form, sajian langsung Google Spreadsheet, visualisasi data Looker Studio, serta formulir & data tingkat kepuasan kelompok." },
-    { id: "simpan-pinjam", nav: "Simpan Pinjam", judul: "3. Simpan Pinjam Anggota", desc: "Pengelolaan simpan pinjam anggota melalui Google Form, sajian langsung Google Spreadsheet, visualisasi data Looker Studio, serta formulir & data tingkat kepuasan anggota." }
+    { id: "beranda", nav: "Beranda", judul: "Dashboard Keuangan POKLAHSAR", desc: "Portal Sistem Informasi Administrasi Keuangan POKLAHSAR terintegrasi: Kas Kelompok, Iuran Kelompok, Simpan Pinjam Kelompok, dan Analisis PIECES untuk menilai tingkat kepuasan penggunanya." },
+    { id: "kas-kelompok", nav: "Kas Kelompok", judul: "1. Kas Kelompok", desc: "Pengelolaan kas kelompok melalui Google Form, sajian langsung Google Spreadsheet, visualisasi data Looker Studio, serta formulir & data Excel PIECES tingkat kepuasan kelompok." },
+    { id: "iuran-kelompok", nav: "Iuran Kelompok", judul: "2. Iuran & Tabungan Kelompok", desc: "Pengelolaan iuran dan tabungan kelompok melalui Google Form, sajian langsung Google Spreadsheet, visualisasi data Looker Studio, serta formulir & data Excel PIECES tingkat kepuasan kelompok." },
+    { id: "simpan-pinjam", nav: "Simpan Pinjam", judul: "3. Simpan Pinjam Anggota", desc: "Pengelolaan simpan pinjam anggota melalui Google Form, sajian langsung Google Spreadsheet, visualisasi data Looker Studio, serta formulir & data Excel PIECES tingkat kepuasan anggota." },
+    { id: "analisis-pieces", nav: "Analisis PIECES", judul: "4. Analisis PIECES", desc: "Data Excel hasil kuesioner tingkat kepuasan untuk Kas Kelompok, Iuran Kelompok, dan Simpan Pinjam, dianalisis dengan kerangka PIECES: Performance, Information, Economics, Control, Efficiency, dan Service." }
   ]
 };
+
+const DIMENSI = [
+  { huruf:"P", nama:"Performance", arti:"Kinerja sistem",
+    desc:"Seberapa cepat dan lancar sistem pencatatan keuangan bekerja saat dipakai pengurus dan anggota kelompok.",
+    indikator:["Kecepatan membuka & mengisi form","Kelancaran memuat spreadsheet dan dashboard","Waktu yang dibutuhkan sampai data tercatat"] },
+  { huruf:"I", nama:"Information", arti:"Kualitas informasi",
+    desc:"Seberapa akurat, lengkap, dan mudah dipahami informasi keuangan yang dihasilkan sistem.",
+    indikator:["Keakuratan saldo dan rekap transaksi","Kelengkapan data yang ditampilkan","Kejelasan laporan untuk dibaca anggota"] },
+  { huruf:"E", nama:"Economics", arti:"Aspek ekonomi / biaya",
+    desc:"Seberapa besar penghematan biaya dan manfaat ekonomi yang dirasakan dibanding pencatatan manual.",
+    indikator:["Penghematan biaya kertas & alat tulis","Berkurangnya biaya pencatatan ulang","Manfaat dibanding biaya yang dikeluarkan"] },
+  { huruf:"C", nama:"Control", arti:"Pengendalian & keamanan",
+    desc:"Seberapa terkendali dan aman data keuangan kelompok dari kesalahan, perubahan, dan akses yang tidak berhak.",
+    indikator:["Keamanan data dari pihak luar","Kemudahan melacak siapa yang mencatat","Terkendalinya kesalahan input data"] },
+  { huruf:"E", nama:"Efficiency", arti:"Efisiensi kerja",
+    desc:"Seberapa hemat waktu dan tenaga pengurus dalam mencatat, merekap, dan melaporkan keuangan kelompok.",
+    indikator:["Waktu pencatatan yang lebih singkat","Rekap otomatis tanpa hitung manual","Berkurangnya pekerjaan berulang"] },
+  { huruf:"S", nama:"Service", arti:"Layanan & kepuasan pengguna",
+    desc:"Seberapa mudah dan memuaskan sistem digunakan, termasuk bantuan saat pengguna mengalami kendala.",
+    indikator:["Kemudahan penggunaan bagi anggota","Kepuasan terhadap tampilan & alur sistem","Kemudahan mendapat bantuan saat kendala"] }
+];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -224,6 +259,12 @@ function buildNav(){
 
 /* ================= HALAMAN BERANDA ================= */
 function renderBeranda(h){
+  const kartu = [
+    { nomor:"1", judul:"Kas Kelompok", desc:"Pencatatan pemasukan dan pengeluaran kas kelompok, lengkap dengan spreadsheet, dashboard Looker Studio, dan kuesioner kepuasannya.", href:"#kas-kelompok" },
+    { nomor:"2", judul:"Iuran & Tabungan Kelompok", desc:"Pencatatan iuran dan tabungan anggota kelompok, lengkap dengan spreadsheet, dashboard Looker Studio, dan kuesioner kepuasannya.", href:"#iuran-kelompok" },
+    { nomor:"3", judul:"Simpan Pinjam Anggota", desc:"Pencatatan simpanan dan pinjaman anggota, lengkap dengan spreadsheet, dashboard Looker Studio, dan kuesioner kepuasannya.", href:"#simpan-pinjam" },
+    { nomor:"PIECES", judul:"Analisis PIECES", desc:"Data Excel tingkat kepuasan dari ketiga modul, dibaca dengan enam dimensi PIECES dan rata-rata skor Likert 1–5.", href:"#analisis-pieces", pieces:true }
+  ];
   return `
     <section class="hero">
       <div class="hero-grid">
@@ -235,6 +276,7 @@ function renderBeranda(h){
             <a href="#kas-kelompok" class="btn btn-cyan">Kas Kelompok &rarr;</a>
             <a href="#iuran-kelompok" class="btn btn-glass">Iuran Kelompok &rarr;</a>
             <a href="#simpan-pinjam" class="btn btn-glass">Simpan Pinjam &rarr;</a>
+            <a href="#analisis-pieces" class="btn btn-glass">Analisis PIECES &rarr;</a>
           </div>
         </div>
         <aside class="hero-id">
@@ -243,340 +285,258 @@ function renderBeranda(h){
           <div class="hero-id-row"><span>NIM</span><span>${esc(CONFIG.nim)}</span></div>
           <div class="hero-id-row"><span>Bagian</span><span>POKLAHSAR</span></div>
           <div class="hero-id-row"><span>Subsistem Aktif</span><span>Kas, Iuran &amp; Simpan Pinjam</span></div>
+          <div class="hero-id-row"><span>Evaluasi</span><span>Analisis PIECES</span></div>
         </aside>
       </div>
-    </section>`;
+    </section>
+
+    <div class="sec-head">
+      <div>
+        <h2>Modul Sistem</h2>
+        <p>Tiga subsistem keuangan kelompok dan satu halaman evaluasi kepuasan penggunanya.</p>
+      </div>
+    </div>
+    <div class="modul-grid">
+      ${kartu.map(k => `
+        <article class="modul-card${k.pieces ? " pieces" : ""}">
+          <div class="nomor">${esc(k.nomor)}</div>
+          <h3>${esc(k.judul)}</h3>
+          <p>${esc(k.desc)}</p>
+          <a class="tautan" href="${esc(k.href)}">Buka halaman &rarr;</a>
+        </article>`).join("")}
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <h2>Alur Kerja Sistem</h2>
+        <p>Data mengalir dari pengisian form sampai penilaian kepuasan pengguna.</p>
+      </div>
+    </div>
+    <div class="alur">
+      <div class="alur-langkah"><b>1. Google Form</b><span>Pengurus dan anggota mengisi data transaksi keuangan kelompok.</span></div>
+      <div class="alur-panah">&rarr;</div>
+      <div class="alur-langkah"><b>2. Spreadsheet</b><span>Jawaban form tersimpan dan terekap otomatis sebagai data Excel.</span></div>
+      <div class="alur-panah">&rarr;</div>
+      <div class="alur-langkah"><b>3. Looker Studio</b><span>Data divisualisasikan menjadi dashboard yang mudah dibaca.</span></div>
+      <div class="alur-panah">&rarr;</div>
+      <div class="alur-langkah"><b>4. Analisis PIECES</b><span>Kepuasan pengguna dinilai dari enam dimensi PIECES berskala Likert 1–5.</span></div>
+    </div>`;
 }
 
-/* ================= HELPER PANEL EMBED / PLACEHOLDER ================= */
-function renderModulePanel({ sec, title, badge, url, embedUrl, height, openLabel, placeholderHint, iframeId, configKey, note }){
-  const hasEmbed = Boolean(embedUrl && embedUrl.trim());
-  const hasUrl = Boolean(url && url.trim());
+/* ================= HELPER PANEL EMBED ================= */
+function renderModulePanel({ sec, title, sub, badge, url, embedUrl, height, openLabel, iframeId, note }){
   return `
     <section class="panel" data-sec="${esc(sec)}">
       <div class="panel-head">
-        <h3>${esc(title)}</h3>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="panel-badge ${hasEmbed ? "live" : "wait"}">${hasEmbed ? esc(badge) : "Menunggu Link"}</span>
-          ${hasEmbed && iframeId ? `<button type="button" class="btn btn-outline" style="padding:5px 11px;font-size:12px" onclick="reloadFrame('${esc(iframeId)}')">&#8635; Muat Ulang</button>` : ""}
-          ${hasUrl ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:5px 11px;font-size:12px">${esc(openLabel)} &#8599;</a>` : ""}
+        <div>
+          <h3>${esc(title)}</h3>
+          ${sub ? `<p class="sub">${esc(sub)}</p>` : ""}
+        </div>
+        <div class="panel-tools">
+          <span class="panel-badge live">${esc(badge)}</span>
+          ${iframeId ? `<button type="button" class="btn btn-outline btn-kecil" onclick="reloadFrame('${esc(iframeId)}')">&#8635; Muat Ulang</button>` : ""}
+          ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-kecil">${esc(openLabel)} &#8599;</a>` : ""}
         </div>
       </div>
-      ${hasEmbed ? `
-        ${note ? `<div class="frame-fallback" style="border-top:0;border-bottom:1px solid #fde68a"><span>${esc(note)}</span></div>` : ""}
-        <div class="frame-box" style="height:${height}px">
-          <iframe id="${esc(iframeId || "")}" src="${esc(embedUrl)}" loading="lazy" allowfullscreen title="${esc(title)}"></iframe>
-        </div>
-        ${hasUrl ? `
-        <div class="frame-fallback">
-          <span>Jika tampilan di atas diblokir, kosong, atau meminta login, buka langsung di tab baru:</span>
-          <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${esc(openLabel)} &#8599;</a>
-        </div>` : ""}
-      ` : `
-        <div class="placeholder-box">
-          <div class="placeholder-icon">&#128279;</div>
-          <h4>Tempat ${esc(title)}</h4>
-          <p>${esc(placeholderHint)}</p>
-          <code>Tempel link di CONFIG.links.${esc(configKey)} pada tugas4.html</code>
-        </div>
-      `}
+      ${note ? `<div class="frame-note">${esc(note)}</div>` : ""}
+      <div class="frame-box" style="--h:${height}px">
+        <iframe id="${esc(iframeId || "")}" src="${esc(embedUrl)}" loading="lazy" allowfullscreen title="${esc(title)}"></iframe>
+      </div>
+      ${url ? `
+      <div class="frame-fallback">
+        <span>Jika tampilan di atas diblokir, kosong, atau meminta login, buka langsung di tab baru:</span>
+        <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${esc(openLabel)} &#8599;</a>
+      </div>` : ""}
     </section>`;
 }
 
-/* ================= 1. MODUL KAS KELOMPOK ================= */
-function renderKas(h){
-  const L = CONFIG.links.kas;
+/* ================= MODUL KEUANGAN (KAS / IURAN / SIMPAN PINJAM) ================= */
+function renderModul(h, kunci, label, labelKepuasan){
+  const L = CONFIG.links[kunci];
+  const slug = kunci;
   return `
     <section class="mod-banner">
-      <span class="mod-tag">${esc(CONFIG.regulasi)} • Kas Kelompok</span>
+      <span class="mod-tag">${esc(CONFIG.regulasi)} • ${esc(label)}</span>
       <h1>${esc(h.judul)}</h1>
       <p>${esc(h.desc)}</p>
       <div class="aksi">
-        ${L.formUrl ? `<a href="${esc(L.formUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Google Form Kas &#8599;</a>` : ""}
-        ${L.sheetUrl ? `<a href="${esc(L.sheetUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Buka Spreadsheet Kas &#8599;</a>` : ""}
+        <a href="${esc(L.formUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Google Form ${esc(label)} &#8599;</a>
+        <a href="${esc(L.sheetUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Buka Spreadsheet ${esc(label)} &#8599;</a>
         <a href="${esc(L.formKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sky">Isi GForm Tingkat Kepuasan &#8599;</a>
-        <a href="${esc(L.sheetKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Buka Spreadsheet Kepuasan &#8599;</a>
+        <a href="${esc(L.sheetKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Buka Data Excel PIECES &#8599;</a>
+        <a href="#analisis-pieces" class="btn btn-outline">Lihat Analisis PIECES &rarr;</a>
       </div>
     </section>
 
-    <div class="view-tabs">
+    <div class="view-tabs" role="tablist" aria-label="Pilih tampilan">
       <button type="button" class="vtab active" data-mode="all">Tampilan Lengkap</button>
-      <button type="button" class="vtab" data-mode="form-kas">GForm Kas</button>
-      <button type="button" class="vtab" data-mode="sheet-kas">Spreadsheet Kas</button>
-      <button type="button" class="vtab" data-mode="looker-kas">Looker Studio</button>
+      <button type="button" class="vtab" data-mode="form">GForm ${esc(label)}</button>
+      <button type="button" class="vtab" data-mode="sheet">Spreadsheet ${esc(label)}</button>
+      <button type="button" class="vtab" data-mode="looker">Looker Studio</button>
       <button type="button" class="vtab" data-mode="form-kepuasan">GForm Kepuasan</button>
-      <button type="button" class="vtab" data-mode="sheet-kepuasan">Spreadsheet Kepuasan</button>
+      <button type="button" class="vtab" data-mode="sheet-kepuasan">Data Excel PIECES</button>
     </div>
 
     ${renderModulePanel({
-      sec: "form-kas",
-      title: "1. Google Form Kas Kelompok",
+      sec: "form",
+      title: `1. Google Form ${label}`,
       badge: "Terhubung • Google Form",
-      url: L.formUrl,
-      embedUrl: L.formEmbed,
-      height: 580,
-      openLabel: "Buka Form",
-      iframeId: "kasFormFrame",
-      configKey: "kas",
-      placeholderHint: "Tempat ini disiapkan untuk menampilkan Google Form Kas Kelompok secara langsung."
+      url: L.formUrl, embedUrl: L.formEmbed, height: 580,
+      openLabel: "Buka Form", iframeId: slug + "FormFrame"
     })}
 
     ${renderModulePanel({
-      sec: "sheet-kas",
-      title: "2. Spreadsheet Kas Kelompok (Live)",
+      sec: "sheet",
+      title: `2. Spreadsheet ${label} (Live)`,
       badge: "Terhubung • Live Spreadsheet",
-      url: L.sheetUrl,
-      embedUrl: L.sheetEmbed,
-      height: 540,
-      openLabel: "Buka Sheet",
-      iframeId: "kasSheetFrame",
-      configKey: "kas",
-      placeholderHint: "Tempat ini disiapkan untuk menampilkan Google Spreadsheet Kas Kelompok secara langsung."
+      url: L.sheetUrl, embedUrl: L.sheetEmbed, height: 540,
+      openLabel: "Buka Sheet", iframeId: slug + "SheetFrame"
     })}
 
     ${renderModulePanel({
-      sec: "looker-kas",
+      sec: "looker",
       title: "3. Visualisasi Data Looker Studio",
       badge: "Looker Studio",
-      url: L.lookerUrl,
-      embedUrl: L.lookerEmbed,
-      height: 620,
-      openLabel: "Buka Fullscreen",
-      iframeId: "kasLookerFrame",
-      configKey: "kas",
-      placeholderHint: "Tempat ini disiapkan untuk menampilkan Dashboard Visualisasi Data Looker Studio Kas Kelompok."
+      url: L.lookerUrl, embedUrl: L.lookerEmbed, height: 620,
+      openLabel: "Buka Fullscreen", iframeId: slug + "LookerFrame",
+      note: kunci === "kas" ? "" : `Panel ini membuka langsung halaman ${label} dari laporan Looker Studio yang sama.`
     })}
 
     <div class="sec-head">
       <div>
-        <h2>Tingkat Kepuasan Kelompok</h2>
-        <p>Formulir penilaian kepuasan kelompok beserta sajian data langsung dari Google Spreadsheet</p>
+        <h2>${esc(labelKepuasan)}</h2>
+        <p>Formulir penilaian kepuasan beserta data Excel PIECES-nya. Rekap ketiga modul juga dikumpulkan di halaman <a href="#analisis-pieces" style="color:var(--biru);font-weight:700">Analisis PIECES</a>.</p>
       </div>
     </div>
 
     ${renderModulePanel({
       sec: "form-kepuasan",
-      title: "4. Google Form Tingkat Kepuasan Kelompok",
+      title: `4. Google Form ${labelKepuasan}`,
       badge: "Terhubung • Google Form",
-      url: L.formKepUrl,
-      embedUrl: L.formKepEmbed,
-      height: 620,
-      openLabel: "Buka Form Kepuasan",
-      iframeId: "kasKepFormFrame",
-      configKey: "kas",
-      placeholderHint: ""
+      url: L.formKepUrl, embedUrl: L.formKepEmbed, height: 620,
+      openLabel: "Buka Form Kepuasan", iframeId: slug + "KepFormFrame"
     })}
 
     ${renderModulePanel({
       sec: "sheet-kepuasan",
-      title: "5. Data Spreadsheet Tingkat Kepuasan Kelompok (Live)",
-      badge: "Terhubung • Live Spreadsheet",
-      url: L.sheetKepUrl,
-      embedUrl: L.sheetKepEmbed,
-      height: 560,
-      openLabel: "Buka Sheet Kepuasan",
-      iframeId: "kasKepSheetFrame",
-      configKey: "kas",
-      placeholderHint: ""
+      title: `5. Data Excel PIECES — Spreadsheet ${labelKepuasan} (Live)`,
+      sub: "Hasil jawaban kuesioner kepuasan yang menjadi bahan analisis PIECES modul ini.",
+      badge: "Data Excel PIECES",
+      url: L.sheetKepUrl, embedUrl: L.sheetKepEmbed, height: 560,
+      openLabel: "Buka Data Excel PIECES", iframeId: slug + "KepSheetFrame"
     })}`;
 }
 
-/* ================= 2. MODUL IURAN & TABUNGAN KELOMPOK ================= */
-function renderIuran(h){
-  const L = CONFIG.links.iuran;
+/* ================= HALAMAN ANALISIS PIECES ================= */
+function renderPieces(h){
+  const modul = [
+    { sec:"pieces-kas", kunci:"kas", nama:"Kas Kelompok",
+      sub:"Data Excel hasil kuesioner tingkat kepuasan pencatatan kas kelompok." },
+    { sec:"pieces-iuran", kunci:"iuran", nama:"Iuran & Tabungan Kelompok",
+      sub:"Data Excel hasil kuesioner tingkat kepuasan pencatatan iuran dan tabungan kelompok." },
+    { sec:"pieces-pinjam", kunci:"pinjam", nama:"Simpan Pinjam Anggota",
+      sub:"Data Excel hasil kuesioner tingkat kepuasan pencatatan simpan pinjam anggota." }
+  ];
+  const skala = [
+    { rentang:"4,21 – 5,00", arti:"Sangat Puas", lebar:100 },
+    { rentang:"3,41 – 4,20", arti:"Puas", lebar:80 },
+    { rentang:"2,61 – 3,40", arti:"Cukup Puas / Netral", lebar:60 },
+    { rentang:"1,81 – 2,60", arti:"Tidak Puas", lebar:40 },
+    { rentang:"1,00 – 1,80", arti:"Sangat Tidak Puas", lebar:20 }
+  ];
   return `
     <section class="mod-banner">
-      <span class="mod-tag">${esc(CONFIG.regulasi)} • Iuran Kelompok</span>
+      <span class="mod-tag">${esc(CONFIG.regulasi)} • Evaluasi Kepuasan Pengguna</span>
       <h1>${esc(h.judul)}</h1>
-      <p>${esc(h.desc)}</p>
+      <p>${esc(h.desc)} Setiap modul dinilai penggunanya lewat kuesioner tingkat kepuasan, dan jawaban yang masuk terekap sebagai data Excel di bawah ini.</p>
       <div class="aksi">
-        ${L.formUrl ? `<a href="${esc(L.formUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Google Form Iuran &#8599;</a>` : ""}
-        ${L.sheetUrl ? `<a href="${esc(L.sheetUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Buka Spreadsheet Iuran &#8599;</a>` : ""}
-        <a href="${esc(L.formKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sky">Isi GForm Tingkat Kepuasan &#8599;</a>
-        <a href="${esc(L.sheetKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Buka Spreadsheet Kepuasan &#8599;</a>
+        ${modul.map(m => `<a href="${esc(CONFIG.links[m.kunci].sheetKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Data Excel PIECES ${esc(m.nama)} &#8599;</a>`).join("")}
       </div>
     </section>
 
-    <div class="view-tabs">
-      <button type="button" class="vtab active" data-mode="all">Tampilan Lengkap</button>
-      <button type="button" class="vtab" data-mode="form-iuran">GForm Iuran</button>
-      <button type="button" class="vtab" data-mode="sheet-iuran">Spreadsheet Iuran</button>
-      <button type="button" class="vtab" data-mode="looker-iuran">Looker Studio</button>
-      <button type="button" class="vtab" data-mode="form-kepuasan">GForm Kepuasan</button>
-      <button type="button" class="vtab" data-mode="sheet-kepuasan">Spreadsheet Kepuasan</button>
+    <div class="sec-head">
+      <div>
+        <h2>Enam Dimensi PIECES</h2>
+        <p>PIECES adalah kerangka analisis untuk menilai sebuah sistem informasi dari enam sisi. Pada sistem keuangan POKLAHSAR ini, keenamnya dipakai untuk membaca tingkat kepuasan pengurus dan anggota terhadap pencatatan kas, iuran, dan simpan pinjam.</p>
+      </div>
     </div>
-
-    ${renderModulePanel({
-      sec: "form-iuran",
-      title: "1. Google Form Iuran & Tabungan Kelompok",
-      badge: "Terhubung • Google Form",
-      url: L.formUrl,
-      embedUrl: L.formEmbed,
-      height: 580,
-      openLabel: "Buka Form",
-      iframeId: "iuranFormFrame",
-      configKey: "iuran",
-      placeholderHint: "Tempat ini disiapkan untuk menampilkan Google Form Iuran & Tabungan Kelompok secara langsung."
-    })}
-
-    ${renderModulePanel({
-      sec: "sheet-iuran",
-      title: "2. Spreadsheet Iuran & Tabungan Kelompok (Live)",
-      badge: "Terhubung • Live Spreadsheet",
-      url: L.sheetUrl,
-      embedUrl: L.sheetEmbed,
-      height: 540,
-      openLabel: "Buka Sheet",
-      iframeId: "iuranSheetFrame",
-      configKey: "iuran",
-      placeholderHint: "Tempat ini disiapkan untuk menampilkan Google Spreadsheet Iuran & Tabungan Kelompok secara langsung."
-    })}
-
-    ${renderModulePanel({
-      sec: "looker-iuran",
-      title: "3. Visualisasi Data Looker Studio",
-      badge: "Looker Studio",
-      url: L.lookerUrl,
-      embedUrl: L.lookerEmbed,
-      height: 620,
-      openLabel: "Buka Fullscreen",
-      iframeId: "iuranLookerFrame",
-      configKey: "iuran",
-      placeholderHint: "Tempat ini disiapkan untuk menampilkan Dashboard Visualisasi Data Looker Studio Iuran & Tabungan Kelompok.",
-      note: "Panel ini membuka langsung halaman Iuran (halaman 2 dari laporan Looker yang sama)."
-    })}
+    <div class="pieces-grid">
+      ${DIMENSI.map(d => `
+        <article class="dim-card">
+          <div class="dim-huruf">${esc(d.huruf)}</div>
+          <h3>${esc(d.nama)}</h3>
+          <div class="arti">${esc(d.arti)}</div>
+          <p>${esc(d.desc)}</p>
+          <ul>${d.indikator.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+        </article>`).join("")}
+    </div>
 
     <div class="sec-head">
       <div>
-        <h2>Tingkat Kepuasan Kelompok</h2>
-        <p>Formulir penilaian kepuasan kelompok beserta sajian data langsung dari Google Spreadsheet</p>
+        <h2>Cara Membaca Hasilnya</h2>
+        <p>Setiap pernyataan kuesioner dijawab dengan skala Likert 1–5, lalu dirata-ratakan per dimensi PIECES untuk tiap modul.</p>
       </div>
     </div>
-
-    ${renderModulePanel({
-      sec: "form-kepuasan",
-      title: "4. Google Form Tingkat Kepuasan Kelompok",
-      badge: "Terhubung • Google Form",
-      url: L.formKepUrl,
-      embedUrl: L.formKepEmbed,
-      height: 620,
-      openLabel: "Buka Form Kepuasan",
-      iframeId: "iuranKepFormFrame",
-      configKey: "iuran",
-      placeholderHint: ""
-    })}
-
-    ${renderModulePanel({
-      sec: "sheet-kepuasan",
-      title: "5. Data Spreadsheet Tingkat Kepuasan Kelompok (Live)",
-      badge: "Terhubung • Live Spreadsheet",
-      url: L.sheetKepUrl,
-      embedUrl: L.sheetKepEmbed,
-      height: 560,
-      openLabel: "Buka Sheet Kepuasan",
-      iframeId: "iuranKepSheetFrame",
-      configKey: "iuran",
-      placeholderHint: ""
-    })}`;
-}
-
-/* ================= 3. MODUL SIMPAN PINJAM ANGGOTA ================= */
-function renderSimpanPinjam(h){
-  const L = CONFIG.links.pinjam;
-  return `
-    <section class="mod-banner">
-      <span class="mod-tag">${esc(CONFIG.regulasi)} • Simpan Pinjam</span>
-      <h1>${esc(h.judul)}</h1>
-      <p>${esc(h.desc)}</p>
-      <div class="aksi">
-        ${L.formUrl ? `<a href="${esc(L.formUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Google Form Simpan Pinjam &#8599;</a>` : ""}
-        ${L.sheetUrl ? `<a href="${esc(L.sheetUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Buka Spreadsheet Simpan Pinjam &#8599;</a>` : ""}
-        <a href="${esc(L.formKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sky">Isi GForm Tingkat Kepuasan &#8599;</a>
-        <a href="${esc(L.sheetKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Buka Spreadsheet Kepuasan &#8599;</a>
+    <div class="baca-grid">
+      <div class="kotak">
+        <h3>Langkah membaca data Excel PIECES</h3>
+        <ol>
+          <li><strong>Lihat jumlah responden</strong> pada data Excel modul yang dipilih — semakin banyak responden, semakin kuat kesimpulannya.</li>
+          <li><strong>Kelompokkan pernyataan per dimensi</strong> (Performance, Information, Economics, Control, Efficiency, Service) sesuai urutan pertanyaan kuesionernya.</li>
+          <li><strong>Hitung rata-rata skor tiap dimensi</strong> dari seluruh jawaban responden pada dimensi tersebut.</li>
+          <li><strong>Cocokkan rata-rata dengan tabel interpretasi</strong> di samping untuk menentukan kategori kepuasannya.</li>
+          <li><strong>Bandingkan antar-modul dan antar-dimensi</strong> — dimensi dengan rata-rata terendah adalah prioritas perbaikan sistem berikutnya.</li>
+          <li><strong>Baca jawaban terbuka</strong> soal kendala dan saran untuk menjelaskan angka yang diperoleh.</li>
+        </ol>
+        <div class="rumus">
+          Rata-rata dimensi dihitung dengan rumus:
+          <span class="mono">Rata-rata = Total skor dimensi &divide; (Jumlah responden &times; Jumlah pernyataan dimensi)</span>
+        </div>
       </div>
-    </section>
-
-    <div class="view-tabs">
-      <button type="button" class="vtab active" data-mode="all">Tampilan Lengkap</button>
-      <button type="button" class="vtab" data-mode="form-pinjam">GForm Simpan Pinjam</button>
-      <button type="button" class="vtab" data-mode="sheet-pinjam">Spreadsheet Simpan Pinjam</button>
-      <button type="button" class="vtab" data-mode="looker-pinjam">Looker Studio</button>
-      <button type="button" class="vtab" data-mode="form-kepuasan">GForm Kepuasan</button>
-      <button type="button" class="vtab" data-mode="sheet-kepuasan">Spreadsheet Kepuasan</button>
+      <div class="kotak">
+        <h3>Interpretasi skor Likert 1–5</h3>
+        <p>Skala jawaban: 1 = Sangat Tidak Setuju, 2 = Tidak Setuju, 3 = Netral, 4 = Setuju, 5 = Sangat Setuju. Rata-rata per dimensi dibaca dengan rentang berikut:</p>
+        <div class="tabel-wrap">
+          <table class="skala">
+            <thead><tr><th>Rata-rata</th><th>Kategori</th><th></th></tr></thead>
+            <tbody>
+              ${skala.map(s => `<tr><td class="mono">${esc(s.rentang)}</td><td><strong>${esc(s.arti)}</strong></td><td><span class="pita"><i style="width:${s.lebar}%"></i></span></td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
-
-    ${renderModulePanel({
-      sec: "form-pinjam",
-      title: "1. Google Form Simpan Pinjam Anggota",
-      badge: "Terhubung • Google Form",
-      url: L.formUrl,
-      embedUrl: L.formEmbed,
-      height: 580,
-      openLabel: "Buka Form",
-      iframeId: "pinjamFormFrame",
-      configKey: "pinjam",
-      placeholderHint: "Tempat ini disiapkan untuk menampilkan Google Form Simpan Pinjam Anggota secara langsung."
-    })}
-
-    ${renderModulePanel({
-      sec: "sheet-pinjam",
-      title: "2. Spreadsheet Simpan Pinjam Anggota (Live)",
-      badge: "Terhubung • Live Spreadsheet",
-      url: L.sheetUrl,
-      embedUrl: L.sheetEmbed,
-      height: 540,
-      openLabel: "Buka Sheet",
-      iframeId: "pinjamSheetFrame",
-      configKey: "pinjam",
-      placeholderHint: "Tempat ini disiapkan untuk menampilkan Google Spreadsheet Simpan Pinjam Anggota secara langsung."
-    })}
-
-    ${renderModulePanel({
-      sec: "looker-pinjam",
-      title: "3. Visualisasi Data Looker Studio",
-      badge: "Looker Studio",
-      url: L.lookerUrl,
-      embedUrl: L.lookerEmbed,
-      height: 620,
-      openLabel: "Buka Fullscreen",
-      iframeId: "pinjamLookerFrame",
-      configKey: "pinjam",
-      placeholderHint: "Tempat ini disiapkan untuk menampilkan Dashboard Visualisasi Data Looker Studio Simpan Pinjam Anggota.",
-      note: "Panel ini membuka langsung halaman Simpan Pinjam (halaman 3 dari laporan Looker yang sama)."
-    })}
 
     <div class="sec-head">
       <div>
-        <h2>Tingkat Kepuasan Simpan Pinjam Anggota</h2>
-        <p>Formulir penilaian kepuasan anggota beserta sajian data langsung dari Google Spreadsheet</p>
+        <h2>Data Excel PIECES Ketiga Modul</h2>
+        <p>Sajian langsung spreadsheet tingkat kepuasan masing-masing modul. Gunakan tombol buka untuk melihatnya penuh di tab baru, atau isi kuesionernya lewat form kepuasan tiap modul.</p>
       </div>
     </div>
 
-    ${renderModulePanel({
-      sec: "form-kepuasan",
-      title: "4. Google Form Tingkat Kepuasan Simpan Pinjam Anggota",
-      badge: "Terhubung • Google Form",
-      url: L.formKepUrl,
-      embedUrl: L.formKepEmbed,
-      height: 620,
-      openLabel: "Buka Form Kepuasan",
-      iframeId: "pinjamKepFormFrame",
-      configKey: "pinjam",
-      placeholderHint: ""
-    })}
+    <div class="view-tabs" role="tablist" aria-label="Pilih data Excel PIECES">
+      <button type="button" class="vtab active" data-mode="all">Ketiga Modul</button>
+      ${modul.map(m => `<button type="button" class="vtab" data-mode="${esc(m.sec)}">${esc(m.nama)}</button>`).join("")}
+    </div>
 
-    ${renderModulePanel({
-      sec: "sheet-kepuasan",
-      title: "5. Data Spreadsheet Tingkat Kepuasan Simpan Pinjam Anggota (Live)",
-      badge: "Terhubung • Live Spreadsheet",
-      url: L.sheetKepUrl,
-      embedUrl: L.sheetKepEmbed,
-      height: 560,
-      openLabel: "Buka Sheet Kepuasan",
-      iframeId: "pinjamKepSheetFrame",
-      configKey: "pinjam",
-      placeholderHint: ""
-    })}`;
+    ${modul.map((m, i) => {
+      const L = CONFIG.links[m.kunci];
+      return `
+      <div data-sec="${esc(m.sec)}">
+        ${renderModulePanel({
+          sec: m.sec + "-panel",
+          title: `${i + 1}. Data Excel PIECES ${m.nama}`,
+          sub: m.sub,
+          badge: "Data Excel PIECES • Live",
+          url: L.sheetKepUrl, embedUrl: L.sheetKepEmbed, height: 560,
+          openLabel: "Buka di Tab Baru", iframeId: "pieces" + m.kunci + "Frame"
+        })}
+        <div class="aksi" style="margin:-8px 0 24px">
+          <a href="${esc(L.sheetKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Data Excel PIECES ${esc(m.nama)} &#8599;</a>
+          <a href="${esc(L.formKepUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sky">Isi Form Kepuasan ${esc(m.nama)} &#8599;</a>
+        </div>
+      </div>`;
+    }).join("")}`;
 }
 
 window.reloadFrame = id => {
@@ -588,16 +548,26 @@ function render(id){
   const h = CONFIG.halaman.find(x => x.id === id) || CONFIG.halaman[0];
   document.title = `${h.judul} | POKLAHSAR — Albert Clodius Vascal`;
   document.querySelectorAll("[data-id]").forEach(a => a.dataset.id === h.id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
-  const body = h.id === "beranda" ? renderBeranda(h) : h.id === "kas-kelompok" ? renderKas(h) : h.id === "iuran-kelompok" ? renderIuran(h) : renderSimpanPinjam(h);
+  let body;
+  if(h.id === "beranda") body = renderBeranda(h);
+  else if(h.id === "kas-kelompok") body = renderModul(h, "kas", "Kas Kelompok", "Tingkat Kepuasan Kelompok");
+  else if(h.id === "iuran-kelompok") body = renderModul(h, "iuran", "Iuran & Tabungan Kelompok", "Tingkat Kepuasan Kelompok");
+  else if(h.id === "simpan-pinjam") body = renderModul(h, "pinjam", "Simpan Pinjam Anggota", "Tingkat Kepuasan Simpan Pinjam Anggota");
+  else body = renderPieces(h);
   $("#app").innerHTML = body + `<footer class="footer"><span><strong>${esc(CONFIG.nama)}</strong> (${esc(CONFIG.nim)}) • Bagian POKLAHSAR</span><span>${esc(CONFIG.regulasi)}</span></footer>`;
 
   document.querySelectorAll(".vtab").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".vtab").forEach(x => x.classList.toggle("active", x===b));
     const m = b.dataset.mode;
-    document.querySelectorAll("[data-sec]").forEach(s => s.classList.toggle("hidden", m!=="all" && s.dataset.sec!==m));
+    document.querySelectorAll("[data-sec]").forEach(s => {
+      const cocok = m === "all" || s.dataset.sec === m || s.dataset.sec === m + "-panel";
+      s.classList.toggle("hidden", !cocok);
+      s.style.display = cocok ? "" : "none";
+    });
   }));
 
   $("#mobileDrawer").classList.remove("open");
+  window.scrollTo(0, 0);
 }
 
 function route(){ render(location.hash.slice(1) || "beranda"); }
